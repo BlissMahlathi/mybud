@@ -1,0 +1,17 @@
+[Unit]
+Description=myBud autonomous learning and task cycle
+After=default.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/myBud
+ExecStart=%h/myBud/.venv/bin/python %h/myBud/main.py cycle
+Environment=PYTHONUNBUFFERED=1
+NoNewPrivileges=true
+PrivateTmp=true
+RestrictSUIDSGID=true
+LockPersonality=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+
+[Install]
+WantedBy=default.target

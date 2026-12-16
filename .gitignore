@@ -1,0 +1,23 @@
+# Python & virtual environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+
+# Runtime state, logs, journals, and self-built binaries
+data/
+logs/
+skills_bin/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite*
+*.bak
+
+# Environment & secrets
+.env
+.env.*
+*.key
+*.pem

@@ -1,0 +1,19 @@
+[Unit]
+Description=myBud local Control Center web UI
+After=default.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/myBud
+ExecStart=%h/myBud/.venv/bin/python %h/myBud/main.py serve --host 127.0.0.1 --port 8765
+Restart=on-failure
+RestartSec=5
+Environment=PYTHONUNBUFFERED=1
+NoNewPrivileges=true
+PrivateTmp=true
+RestrictSUIDSGID=true
+LockPersonality=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+
+[Install]
+WantedBy=default.target
